@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff9a9e,#fecfef,#fad0c4,#ffdde1);
+background-size:400% 400%;
+animation:gradient 8s ease infinite;
+overflow:hidden;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,0.2);
+z-index:2;
+max-width:90%;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin:10px;
+}
+
+#yes{background:#ff4e88;color:white;}
+#no{background:#999;color:white;position:absolute;}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:fly 5s linear infinite;
+}
+
+@keyframes fly{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+.bigHeart{
+position:absolute;
+font-size:100px;
+animation:pop 1s ease forwards;
+}
+
+@keyframes pop{
+0%{transform:scale(0);}
+100%{transform:scale(1.5);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="mainBox">
+<h2>💌 Chúc bạn Valentine vui vẻ 💌<br><br>
+Bạn có muốn biết Valentine tiếp theo của mình sẽ được ai tặng quà không?</h2>
+
+<button id="yes" onclick="startLove()">Có 💖</button>
+<button id="no" onmouseover="move()">Không 😆</button>
+</div>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<canvas id="firework"></canvas>
+
+<script>
+function move(){
+let x=Math.random()*window.innerWidth;
+let y=Math.random()*window.innerHeight;
+let btn=document.getElementById("no");
+btn.style.left=x+"px";
+btn.style.top=y+"px";
+}
+
+function startLove(){
+let box=document.getElementById("mainBox");
+let count=3;
+box.innerHTML="<h1>Chuẩn bị bất ngờ...</h1><h2 id='count'>3</h2>";
+
+let interval=setInterval(()=>{
+count--;
+document.getElementById("count").innerText=count;
+if(count==0){
+clearInterval(interval);
+showLove();
+}
+},1000);
+}
+
+function showLove(){
+document.getElementById("music").play();
+
+let box=document.getElementById("mainBox");
+box.innerHTML="<h1>💖 Chính là mình nè 💖</h1><p>Mau mau bắt lấy mình để Valentine sau được mình tặng quà nha 😘</p>";
+
+fireworkEffect();
+heartExplosion();
+}
+
+// Tim bay liên tục
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},400);
+
+// Pháo hoa
+function fireworkEffect(){
+const canvas=document.getElementById("firework");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+for(let i=0;i<300;i++){
+setTimeout(()=>{
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+ctx.beginPath();
+ctx.arc(Math.random()*canvas.width,Math.random()*canvas.height,5,0,Math.PI*2);
+ctx.fill();
+},i*10);
+}
+}
+
+// Nổ tim
+function heartExplosion(){
+for(let i=0;i<20;i++){
+let big=document.createElement("div");
+big.className="bigHeart";
+big.innerHTML="💖";
+big.style.left=Math.random()*window.innerWidth+"px";
+big.style.top=Math.random()*window.innerHeight+"px";
+document.body.appendChild(big);
+setTimeout(()=>big.remove(),1000);
+}
+}
+</script>
+
+</body>
+</html>
